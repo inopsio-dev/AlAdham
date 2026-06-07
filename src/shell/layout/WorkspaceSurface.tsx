@@ -1,21 +1,21 @@
-import React from 'react';
-import { useShell } from '../useShell';
-import HomeWorkspace from '../workspaces/HomeWorkspace';
-import EditorWorkspace from '../workspaces/EditorWorkspace';
-import SessionsWorkspace from '../workspaces/SessionsWorkspace';
+import type React from 'react'
+import { useShell } from '../useShell'
+import EditorWorkspace from '../workspaces/EditorWorkspace'
+import HomeWorkspace from '../workspaces/HomeWorkspace'
+import SessionsWorkspace from '../workspaces/SessionsWorkspace'
 
 export const WorkspaceSurface: React.FC = () => {
-  const { activeMode } = useShell();
+  const { activeMode } = useShell()
 
   switch (activeMode) {
     case 'home':
-      return <HomeWorkspace />;
+      return <HomeWorkspace />
     case 'editor':
-      return <EditorWorkspace />;
+      return <EditorWorkspace />
     case 'sessions':
-      return <SessionsWorkspace />;
+      return <SessionsWorkspace />
     default:
-      return <HomeWorkspace />;
+      return <HomeWorkspace />
   }
-};
-export default WorkspaceSurface;
+}
+export default WorkspaceSurface

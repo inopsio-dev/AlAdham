@@ -1,11 +1,11 @@
-import React from 'react';
+import type React from 'react'
 
 interface EmptyStateProps {
-  title: string;
-  description: string;
-  actionLabel?: string;
-  onAction?: () => void;
-  icon?: React.ReactNode;
+  title: string
+  description: string
+  actionLabel?: string
+  onAction?: () => void
+  icon?: React.ReactNode
 }
 
 export const EmptyState: React.FC<EmptyStateProps> = ({
@@ -28,11 +28,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
         color: 'var(--text-secondary)',
       }}
     >
-      {icon && (
-        <div style={{ marginBottom: '12px', color: 'var(--text-muted)' }}>
-          {icon}
-        </div>
-      )}
+      {icon && <div style={{ marginBottom: '12px', color: 'var(--text-muted)' }}>{icon}</div>}
       <h3
         style={{
           fontSize: '13px',
@@ -68,18 +64,18 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
             cursor: 'pointer',
           }}
           onMouseOver={(e) => {
-            e.currentTarget.style.backgroundColor = 'var(--bg-active)';
-            e.currentTarget.style.borderColor = 'var(--border-focus)';
+            e.currentTarget.style.backgroundColor = 'var(--bg-active)'
+            e.currentTarget.style.borderColor = 'var(--border-focus)'
           }}
           onMouseOut={(e) => {
-            e.currentTarget.style.backgroundColor = 'var(--bg-surface-2)';
-            e.currentTarget.style.borderColor = 'var(--border-default)';
+            e.currentTarget.style.backgroundColor = 'var(--bg-surface-2)'
+            e.currentTarget.style.borderColor = 'var(--border-default)'
           }}
         >
           {actionLabel}
         </button>
       )}
     </div>
-  );
-};
-export default EmptyState;
+  )
+}
+export default EmptyState

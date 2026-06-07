@@ -2,25 +2,25 @@
 
 :root {
   /* Theme Colors (Charcoal/Slate) */
-  --bg-app: #0e0f12;          /* Root application background */
-  --bg-surface-0: #121318;    /* Main surface (activity rail, panels) */
-  --bg-surface-1: #181a20;    /* Card/Active panel surface */
-  --bg-surface-2: #1e2129;    /* Highlight/Hover surface */
-  --bg-active: #232733;       /* Selected surface */
-  
-  --border-muted: #1f232e;    /* Soft low-contrast separator */
-  --border-default: #282d3b;  /* Standard border */
-  --border-focus: #3b82f6;    /* Controlled accent focus */
+  --bg-app: #0e0f12; /* Root application background */
+  --bg-surface-0: #121318; /* Main surface (activity rail, panels) */
+  --bg-surface-1: #181a20; /* Card/Active panel surface */
+  --bg-surface-2: #1e2129; /* Highlight/Hover surface */
+  --bg-active: #232733; /* Selected surface */
 
-  --text-primary: #e2e8f0;    /* Slate-100 */
-  --text-secondary: #94a3b8;  /* Slate-400 */
-  --text-muted: #57657a;      /* Muted Slate-500 */
-  
-  --accent-primary: #3b82f6;  /* Muted blue active/focus states */
+  --border-muted: #1f232e; /* Soft low-contrast separator */
+  --border-default: #282d3b; /* Standard border */
+  --border-focus: #3b82f6; /* Controlled accent focus */
+
+  --text-primary: #e2e8f0; /* Slate-100 */
+  --text-secondary: #94a3b8; /* Slate-400 */
+  --text-muted: #57657a; /* Muted Slate-500 */
+
+  --accent-primary: #3b82f6; /* Muted blue active/focus states */
   --accent-primary-hover: #2563eb;
-  
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Courier New', Courier, monospace;
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", "Courier New", Courier, monospace;
 }
 
 * {
@@ -40,7 +40,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-code, pre {
+code,
+pre {
   font-family: var(--font-mono);
 }
 
@@ -69,16 +70,38 @@ code, pre {
 }
 
 /* Utility classes */
-.flex { display: flex; }
-.flex-col { flex-direction: column; }
-.flex-1 { flex: 1; min-width: 0; min-height: 0; }
-.items-center { align-items: center; }
-.justify-between { justify-content: space-between; }
-.justify-center { justify-content: center; }
-.relative { position: relative; }
-.absolute { position: absolute; }
-.h-full { height: 100%; }
-.w-full { width: 100%; }
+.flex {
+  display: flex;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-1 {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+.items-center {
+  align-items: center;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.justify-center {
+  justify-content: center;
+}
+.relative {
+  position: relative;
+}
+.absolute {
+  position: absolute;
+}
+.h-full {
+  height: 100%;
+}
+.w-full {
+  width: 100%;
+}
 
 /* Resizable Handle Styles */
 .resizable-handle {
@@ -151,6 +174,8 @@ code, pre {
 }
 
 /* Focus outline overrides */
-input:focus, textarea:focus, select:focus {
+input:focus,
+textarea:focus,
+select:focus {
   outline: 1px solid var(--border-focus);
 }

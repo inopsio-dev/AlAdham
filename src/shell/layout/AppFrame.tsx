@@ -1,14 +1,14 @@
-import React from 'react';
-import { useShell } from '../useShell';
-import TitleBar from '../components/TitleBar';
-import ActivityRail from '../components/ActivityRail';
-import PrimarySidebar from '../components/PrimarySidebar';
-import RightContextPanel from '../components/RightContextPanel';
-import BottomPanel from '../components/BottomPanel';
-import StatusBar from '../components/StatusBar';
-import WorkspaceSurface from './WorkspaceSurface';
-import { SplitView } from './SplitView';
-import { ResizableHandle } from './ResizableHandle';
+import type React from 'react'
+import ActivityRail from '../components/ActivityRail'
+import BottomPanel from '../components/BottomPanel'
+import PrimarySidebar from '../components/PrimarySidebar'
+import RightContextPanel from '../components/RightContextPanel'
+import StatusBar from '../components/StatusBar'
+import TitleBar from '../components/TitleBar'
+import { useShell } from '../useShell'
+import { ResizableHandle } from './ResizableHandle'
+import { SplitView } from './SplitView'
+import WorkspaceSurface from './WorkspaceSurface'
 
 export const AppFrame: React.FC = () => {
   const {
@@ -18,7 +18,7 @@ export const AppFrame: React.FC = () => {
     resizeSidebar,
     resizeRightPanel,
     resizeBottomPanel,
-  } = useShell();
+  } = useShell()
 
   return (
     <div
@@ -88,6 +88,6 @@ export const AppFrame: React.FC = () => {
       {/* Bottom StatusBar */}
       <StatusBar />
     </div>
-  );
-};
-export default AppFrame;
+  )
+}
+export default AppFrame

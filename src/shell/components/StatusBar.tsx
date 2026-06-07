@@ -1,5 +1,5 @@
-import React from 'react';
-import { useShell } from '../useShell';
+import type React from 'react'
+import { useShell } from '../useShell'
 
 export const StatusBar: React.FC = () => {
   const {
@@ -9,7 +9,7 @@ export const StatusBar: React.FC = () => {
     toggleSidebar,
     toggleRightPanel,
     toggleBottomPanel,
-  } = useShell();
+  } = useShell()
 
   return (
     <div
@@ -31,7 +31,14 @@ export const StatusBar: React.FC = () => {
       {/* Left side: Branch and Status */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '4px', cursor: 'pointer' }}>
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+          >
             <path d="M6 18a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
             <path d="M18 6a3 3 0 1 0 0 6 3 3 0 0 0 0-6z" />
             <line x1="6" y1="12" x2="6" y2="4" />
@@ -99,6 +106,6 @@ export const StatusBar: React.FC = () => {
         </span>
       </div>
     </div>
-  );
-};
-export default StatusBar;
+  )
+}
+export default StatusBar

@@ -1,3 +1,5 @@
+import { invoke } from '@tauri-apps/api/core'
+import { render, screen } from '@testing-library/react'
 /**
  * Example test — replace with real component tests as the UI grows.
  * Demonstrates the Vitest + Testing Library + Tauri mock pattern.
@@ -5,9 +7,7 @@
  * Run:  pnpm test
  * Watch: pnpm test:watch
  */
-import { describe, it, expect, vi } from 'vitest'
-import { render, screen } from '@testing-library/react'
-import { invoke } from '@tauri-apps/api/core'
+import { describe, expect, it, vi } from 'vitest'
 
 // A minimal component to illustrate the test pattern.
 // Delete this file once real component tests exist.

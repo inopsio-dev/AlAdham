@@ -1,10 +1,10 @@
-import React from 'react';
+import type React from 'react'
 
 interface TaskStep {
-  id: string;
-  title: string;
-  status: 'completed' | 'running' | 'pending' | 'failed';
-  description: string;
+  id: string
+  title: string
+  status: 'completed' | 'running' | 'pending' | 'failed'
+  description: string
 }
 
 export const SessionsWorkspace: React.FC = () => {
@@ -39,16 +39,23 @@ export const SessionsWorkspace: React.FC = () => {
       status: 'pending',
       description: 'Test application dragging in Tauri Webview container',
     },
-  ];
+  ]
 
   const getStatusIcon = (status: TaskStep['status']) => {
     switch (status) {
       case 'completed':
         return (
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="3">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#10b981"
+            strokeWidth="3"
+          >
             <polyline points="20 6 9 17 4 12" />
           </svg>
-        );
+        )
       case 'running':
         return (
           <div
@@ -61,14 +68,21 @@ export const SessionsWorkspace: React.FC = () => {
               animation: 'spin 1s linear infinite',
             }}
           />
-        );
+        )
       case 'failed':
         return (
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ef4444" strokeWidth="3">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="#ef4444"
+            strokeWidth="3"
+          >
             <line x1="18" y1="6" x2="6" y2="18" />
             <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
-        );
+        )
       default:
         return (
           <div
@@ -79,13 +93,13 @@ export const SessionsWorkspace: React.FC = () => {
               borderRadius: '50%',
             }}
           />
-        );
+        )
     }
-  };
+  }
 
   const getStatusText = (status: TaskStep['status']) => {
-    return status.charAt(0).toUpperCase() + status.slice(1);
-  };
+    return status.charAt(0).toUpperCase() + status.slice(1)
+  }
 
   return (
     <div
@@ -180,25 +194,53 @@ export const SessionsWorkspace: React.FC = () => {
           >
             Agent Task Execution Plan
           </div>
-          <div style={{ flex: 1, overflowY: 'auto', padding: '12px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+          <div
+            style={{
+              flex: 1,
+              overflowY: 'auto',
+              padding: '12px',
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '10px',
+            }}
+          >
             {steps.map((step) => (
               <div
                 key={step.id}
                 style={{
                   padding: '10px',
-                  backgroundColor: step.status === 'running' ? 'var(--bg-active)' : 'var(--bg-surface-1)',
-                  border: step.status === 'running' ? '1px solid var(--accent-primary)' : '1px solid var(--border-default)',
+                  backgroundColor:
+                    step.status === 'running' ? 'var(--bg-active)' : 'var(--bg-surface-1)',
+                  border:
+                    step.status === 'running'
+                      ? '1px solid var(--accent-primary)'
+                      : '1px solid var(--border-default)',
                   borderRadius: '6px',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '4px' }}>
+                <div
+                  style={{
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    marginBottom: '4px',
+                  }}
+                >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     {getStatusIcon(step.status)}
-                    <span style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)' }}>{step.title}</span>
+                    <span
+                      style={{ fontSize: '12px', fontWeight: 600, color: 'var(--text-primary)' }}
+                    >
+                      {step.title}
+                    </span>
                   </div>
-                  <span style={{ fontSize: '9px', color: 'var(--text-muted)' }}>{getStatusText(step.status)}</span>
+                  <span style={{ fontSize: '9px', color: 'var(--text-muted)' }}>
+                    {getStatusText(step.status)}
+                  </span>
                 </div>
-                <p style={{ fontSize: '11px', color: 'var(--text-secondary)', marginLeft: '20px' }}>{step.description}</p>
+                <p style={{ fontSize: '11px', color: 'var(--text-secondary)', marginLeft: '20px' }}>
+                  {step.description}
+                </p>
               </div>
             ))}
           </div>
@@ -243,9 +285,15 @@ export const SessionsWorkspace: React.FC = () => {
           >
             <div style={{ color: 'var(--text-muted)' }}>[step-1] Scanning directory files...</div>
             <div style={{ color: '#10b981' }}>[step-1] Success! 4 files found.</div>
-            <div style={{ color: 'var(--text-muted)', marginTop: '6px' }}>[step-2] Generating split pane classes...</div>
-            <div style={{ color: '#10b981' }}>[step-2] Written to src/shell/layout/SplitView.tsx</div>
-            <div style={{ color: 'var(--text-muted)', marginTop: '6px' }}>[step-3] Initializing shell providers...</div>
+            <div style={{ color: 'var(--text-muted)', marginTop: '6px' }}>
+              [step-2] Generating split pane classes...
+            </div>
+            <div style={{ color: '#10b981' }}>
+              [step-2] Written to src/shell/layout/SplitView.tsx
+            </div>
+            <div style={{ color: 'var(--text-muted)', marginTop: '6px' }}>
+              [step-3] Initializing shell providers...
+            </div>
             <div style={{ color: '#10b981' }}>[step-3] Context bound.</div>
             <div style={{ color: '#3b82f6', marginTop: '6px' }}>[step-4] Running compile...</div>
             <div>$ tsc --noEmit</div>
@@ -264,9 +312,11 @@ export const SessionsWorkspace: React.FC = () => {
           </div>
         </div>
       </div>
-      
+
       {/* Spin Animation Style */}
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         @keyframes spin {
           0% { transform: rotate(0deg); }
           100% { transform: rotate(360deg); }
@@ -274,8 +324,10 @@ export const SessionsWorkspace: React.FC = () => {
         @keyframes blink {
           50% { opacity: 0; }
         }
-      ` }} />
+      `,
+        }}
+      />
     </div>
-  );
-};
-export default SessionsWorkspace;
+  )
+}
+export default SessionsWorkspace

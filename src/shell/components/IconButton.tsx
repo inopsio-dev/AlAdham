@@ -1,9 +1,9 @@
-import React from 'react';
+import type React from 'react'
 
 interface IconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  icon: React.ReactNode;
-  active?: boolean;
-  tooltip?: string;
+  icon: React.ReactNode
+  active?: boolean
+  tooltip?: string
 }
 
 export const IconButton: React.FC<IconButtonProps> = ({
@@ -21,6 +21,6 @@ export const IconButton: React.FC<IconButtonProps> = ({
     >
       {icon}
     </button>
-  );
-};
-export default IconButton;
+  )
+}
+export default IconButton

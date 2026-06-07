@@ -1,6 +1,6 @@
-import React from 'react';
-import { useShell } from '../useShell';
-import IconButton from './IconButton';
+import type React from 'react'
+import { useShell } from '../useShell'
+import IconButton from './IconButton'
 
 export const TitleBar: React.FC = () => {
   const {
@@ -12,14 +12,14 @@ export const TitleBar: React.FC = () => {
     toggleRightPanel,
     toggleBottomPanel,
     resetLayout,
-  } = useShell();
+  } = useShell()
 
   // Mode label text
   const modeLabels = {
     home: 'Home',
     editor: 'Editor Workspace',
     sessions: 'Sessions Board',
-  };
+  }
 
   return (
     <div
@@ -123,7 +123,14 @@ export const TitleBar: React.FC = () => {
           tooltip="Toggle Sidebar"
           onClick={() => toggleSidebar()}
           icon={
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <rect width="18" height="18" x="3" y="3" rx="2" />
               <path d="M9 3v18" />
             </svg>
@@ -136,7 +143,14 @@ export const TitleBar: React.FC = () => {
           tooltip="Toggle Terminal Panel"
           onClick={() => toggleBottomPanel()}
           icon={
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <rect width="18" height="18" x="3" y="3" rx="2" />
               <path d="M3 15h18" />
             </svg>
@@ -149,21 +163,42 @@ export const TitleBar: React.FC = () => {
           tooltip="Toggle Inspector Panel"
           onClick={() => toggleRightPanel()}
           icon={
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <rect width="18" height="18" x="3" y="3" rx="2" />
               <path d="M15 3v18" />
             </svg>
           }
         />
 
-        <div style={{ width: '1px', height: '16px', backgroundColor: 'var(--border-muted)', margin: '0 4px' }} />
+        <div
+          style={{
+            width: '1px',
+            height: '16px',
+            backgroundColor: 'var(--border-muted)',
+            margin: '0 4px',
+          }}
+        />
 
         {/* Reset Layout */}
         <IconButton
           tooltip="Reset Layout"
           onClick={resetLayout}
           icon={
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            >
               <path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8" />
               <path d="M16 3h5v5" />
               <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
@@ -173,6 +208,6 @@ export const TitleBar: React.FC = () => {
         />
       </div>
     </div>
-  );
-};
-export default TitleBar;
+  )
+}
+export default TitleBar

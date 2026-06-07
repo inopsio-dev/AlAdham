@@ -1,15 +1,16 @@
-import React, { useState } from 'react';
+import type React from 'react'
+import { useState } from 'react'
 
 export const HomeWorkspace: React.FC = () => {
-  const [prompt, setPrompt] = useState('');
-  const [selectedModel, setSelectedModel] = useState('gemini-3.5-flash');
+  const [prompt, setPrompt] = useState('')
+  const [selectedModel, setSelectedModel] = useState('gemini-3.5-flash')
 
   const handleStartTask = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!prompt.trim()) return;
-    alert(`Task started with model: ${selectedModel}\nPrompt: ${prompt}`);
-    setPrompt('');
-  };
+    e.preventDefault()
+    if (!prompt.trim()) return
+    alert(`Task started with model: ${selectedModel}\nPrompt: ${prompt}`)
+    setPrompt('')
+  }
 
   return (
     <div
@@ -24,7 +25,15 @@ export const HomeWorkspace: React.FC = () => {
         alignItems: 'center',
       }}
     >
-      <div style={{ maxWidth: '640px', width: '100%', display: 'flex', flexDirection: 'column', gap: '32px' }}>
+      <div
+        style={{
+          maxWidth: '640px',
+          width: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '32px',
+        }}
+      >
         {/* Welcome Section */}
         <div>
           <h1
@@ -67,14 +76,25 @@ export const HomeWorkspace: React.FC = () => {
                 border: '1px solid var(--border-muted)',
               }}
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--text-secondary)" strokeWidth="2">
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="var(--text-secondary)"
+                strokeWidth="2"
+              >
                 <rect x="2" y="7" width="20" height="14" rx="2" ry="2" />
                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
               </svg>
             </div>
             <div>
-              <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>al-adham</div>
-              <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>/Users/ilyassmotya/03.lab/al-adham</div>
+              <div style={{ fontSize: '13px', fontWeight: 600, color: 'var(--text-primary)' }}>
+                al-adham
+              </div>
+              <div style={{ fontSize: '11px', color: 'var(--text-muted)' }}>
+                /Users/ilyassmotya/03.lab/al-adham
+              </div>
             </div>
           </div>
           <button
@@ -231,6 +251,6 @@ export const HomeWorkspace: React.FC = () => {
         </div>
       </div>
     </div>
-  );
-};
-export default HomeWorkspace;
+  )
+}
+export default HomeWorkspace

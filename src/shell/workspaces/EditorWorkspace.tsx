@@ -1,11 +1,12 @@
-import React, { useState } from 'react';
-import EmptyState from '../components/EmptyState';
+import type React from 'react'
+import { useState } from 'react'
+import EmptyState from '../components/EmptyState'
 
 interface Tab {
-  id: string;
-  name: string;
-  path: string;
-  content: string;
+  id: string
+  name: string
+  path: string
+  content: string
 }
 
 const INITIAL_TABS: Tab[] = [
@@ -49,33 +50,42 @@ body {
   background-color: var(--bg-app);
 }`,
   },
-];
+]
 
 export const EditorWorkspace: React.FC = () => {
-  const [tabs, setTabs] = useState<Tab[]>(INITIAL_TABS);
-  const [activeTabId, setActiveTabId] = useState<string>('1');
+  const [tabs, setTabs] = useState<Tab[]>(INITIAL_TABS)
+  const [activeTabId, setActiveTabId] = useState<string>('1')
 
-  const activeTab = tabs.find((t) => t.id === activeTabId);
+  const activeTab = tabs.find((t) => t.id === activeTabId)
 
   const closeTab = (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    const newTabs = tabs.filter((t) => t.id !== id);
-    setTabs(newTabs);
+    e.stopPropagation()
+    const newTabs = tabs.filter((t) => t.id !== id)
+    setTabs(newTabs)
     if (activeTabId === id && newTabs.length > 0) {
-      setActiveTabId(newTabs[newTabs.length - 1].id);
+      setActiveTabId(newTabs[newTabs.length - 1].id)
     }
-  };
+  }
 
   const renderCode = (code: string) => {
     // Basic mock regex syntax highlighter for display purposes
     return code.split('\n').map((line, index) => {
-      const isImport = line.startsWith('import');
-      const isComment = line.trim().startsWith('//') || line.trim().startsWith('/*') || line.trim().startsWith('*');
-      
-      let color = 'var(--text-primary)';
-      if (isImport) color = '#93c5fd'; // blue
-      else if (isComment) color = 'var(--text-muted)'; // gray
-      else if (line.includes('const') || line.includes('export') || line.includes('return') || line.includes('class')) color = '#f472b6'; // pink-ish keyword
+      const isImport = line.startsWith('import')
+      const isComment =
+        line.trim().startsWith('//') || line.trim().startsWith('/*') || line.trim().startsWith('*')
+
+      let color = 'var(--text-primary)'
+      if (isImport)
+        color = '#93c5fd' // blue
+      else if (isComment)
+        color = 'var(--text-muted)' // gray
+      else if (
+        line.includes('const') ||
+        line.includes('export') ||
+        line.includes('return') ||
+        line.includes('class')
+      )
+        color = '#f472b6' // pink-ish keyword
 
       return (
         <div key={index} style={{ display: 'flex', gap: '16px', lineHeight: '1.6' }}>
@@ -94,9 +104,9 @@ export const EditorWorkspace: React.FC = () => {
           </span>
           <span style={{ color, whiteSpace: 'pre', fontFamily: 'var(--font-mono)' }}>{line}</span>
         </div>
-      );
-    });
-  };
+      )
+    })
+  }
 
   return (
     <div
@@ -156,12 +166,12 @@ export const EditorWorkspace: React.FC = () => {
                   justifyContent: 'center',
                 }}
                 onMouseOver={(e) => {
-                  e.currentTarget.style.backgroundColor = 'var(--bg-surface-2)';
-                  e.currentTarget.style.color = 'var(--text-primary)';
+                  e.currentTarget.style.backgroundColor = 'var(--bg-surface-2)'
+                  e.currentTarget.style.color = 'var(--text-primary)'
                 }}
                 onMouseOut={(e) => {
-                  e.currentTarget.style.backgroundColor = 'transparent';
-                  e.currentTarget.style.color = 'var(--text-muted)';
+                  e.currentTarget.style.backgroundColor = 'transparent'
+                  e.currentTarget.style.color = 'var(--text-muted)'
                 }}
               >
                 ×
@@ -216,11 +226,18 @@ export const EditorWorkspace: React.FC = () => {
             description="Select a file from the explorer sidebar to begin editing, or restore standard tabs."
             actionLabel="Restore Sample Tabs"
             onAction={() => {
-              setTabs(INITIAL_TABS);
-              setActiveTabId('1');
+              setTabs(INITIAL_TABS)
+              setActiveTabId('1')
             }}
             icon={
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              >
                 <rect x="3" y="3" width="18" height="18" rx="2" />
                 <path d="M21 9H3" />
                 <path d="M21 15H3" />
@@ -231,6 +248,6 @@ export const EditorWorkspace: React.FC = () => {
         )}
       </div>
     </div>
-  );
-};
-export default EditorWorkspace;
+  )
+}
+export default EditorWorkspace
