@@ -1,7 +1,9 @@
+import * as jestDomMatchers from '@testing-library/jest-dom/matchers'
 // Global test setup — loaded before every Vitest test file.
 // Extends Vitest's expect with @testing-library/jest-dom matchers:
 //   toBeInTheDocument(), toBeVisible(), toHaveTextContent(), toHaveClass(), etc.
-import '@testing-library/jest-dom'
+import { expect, vi } from 'vitest'
+expect.extend(jestDomMatchers)
 
 // Mock the Tauri IPC bridge so component tests don't crash when
 // they import modules that call invoke() or listen().
