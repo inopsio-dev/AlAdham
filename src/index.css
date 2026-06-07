@@ -792,6 +792,155 @@ select:focus {
   text-align: center;
 }
 
+/* Account avatar + menu */
+.account-avatar {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: var(--color-accent);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  color: var(--color-app);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.account-avatar:hover {
+  background: var(--color-accent-hover);
+}
+
+.account-avatar:focus-visible {
+  outline: 1px solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+
+.account-avatar__initials {
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+
+.popover.account-menu {
+  width: 240px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.account-menu__identity {
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.account-menu__name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.account-menu__email {
+  font-size: 11px;
+  color: var(--color-text-muted);
+}
+
+.account-menu__divider {
+  height: 1px;
+  margin: 0 var(--space-1);
+  background: var(--color-border);
+}
+
+.account-menu__plan {
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.account-menu__plan-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--color-text-muted);
+}
+
+.account-menu__upgrade {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-accent);
+  border: none;
+  color: var(--color-app);
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.account-menu__upgrade:hover {
+  background: var(--color-accent-hover);
+}
+
+.account-menu__upgrade:focus-visible {
+  outline: 1px solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+
+.account-menu__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: none;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  text-align: start;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.account-menu__item:hover {
+  background: var(--color-surface-2);
+}
+
+.account-menu__item:focus-visible {
+  outline: 1px solid var(--color-border-focus);
+  outline-offset: -1px;
+}
+
+.account-menu__item--danger {
+  color: #f87171;
+}
+
+.account-menu__item--danger:hover {
+  background: rgba(248, 113, 113, 0.1);
+}
+
+.account-menu__item-icon {
+  width: 14px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.account-menu__item--danger .account-menu__item-icon {
+  color: #f87171;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
