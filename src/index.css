@@ -430,6 +430,199 @@ select:focus {
   background: var(--color-accent);
 }
 
+/* Branch picker */
+.branch-picker__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 var(--space-2);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.branch-picker__trigger:hover {
+  background: var(--color-surface-2);
+  border-color: var(--color-border);
+}
+
+.branch-picker__trigger:focus-visible {
+  outline: 1px solid var(--color-border-focus);
+  outline-offset: 1px;
+}
+
+.branch-picker__icon,
+.branch-picker__caret {
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.branch-picker__name {
+  font-weight: 500;
+}
+
+.popover.branch-picker {
+  width: 360px;
+  padding: 0;
+  overflow: hidden;
+}
+
+.branch-picker__tabs {
+  display: flex;
+  border-bottom: 1px solid var(--color-border);
+  padding: var(--space-1) var(--space-1) 0;
+  gap: var(--space-1);
+}
+
+.branch-picker__tab {
+  background: transparent;
+  border: none;
+  color: var(--color-text-muted);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  transition: color var(--transition-fast);
+}
+
+.branch-picker__tab:hover {
+  color: var(--color-text);
+}
+
+.branch-picker__tab.active {
+  color: var(--color-text);
+  border-bottom-color: var(--color-accent);
+}
+
+.branch-picker__tab:focus-visible {
+  outline: 1px solid var(--color-border-focus);
+  outline-offset: -1px;
+}
+
+.branch-picker__search {
+  width: 100%;
+  height: 28px;
+  padding: 0 var(--space-2);
+  background: var(--color-surface);
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  outline: none;
+}
+
+.branch-picker__search::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.branch-picker__search:focus {
+  outline: none;
+  background: var(--color-surface-2);
+}
+
+.branch-picker__list {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: var(--space-1);
+}
+
+.branch-picker__row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  background: transparent;
+  border: none;
+  border-radius: var(--radius-sm);
+  text-align: start;
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  cursor: pointer;
+  transition: background-color var(--transition-fast);
+}
+
+.branch-picker__row:hover,
+.branch-picker__row.focused {
+  background: var(--color-surface-2);
+}
+
+.branch-picker__row.active .branch-picker__row-name {
+  color: var(--color-accent);
+  font-weight: 600;
+}
+
+.branch-picker__row:focus-visible {
+  outline: 1px solid var(--color-border-focus);
+  outline-offset: -1px;
+}
+
+.branch-picker__row-icon {
+  flex-shrink: 0;
+  width: 14px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.branch-picker__row.active .branch-picker__row-icon {
+  color: var(--color-accent);
+}
+
+.branch-picker__row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.branch-picker__row-name {
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.branch-picker__row-meta {
+  color: var(--color-text-subtle);
+  font-size: 10px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.branch-picker__separator {
+  padding: var(--space-2) var(--space-2) var(--space-1);
+  color: var(--color-text-subtle);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-align: center;
+}
+
+.branch-picker__empty {
+  padding: var(--space-4) var(--space-3);
+  text-align: center;
+  color: var(--color-text-subtle);
+  font-size: 11px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
