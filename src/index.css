@@ -232,6 +232,20 @@ select:focus {
   outline: 1px solid var(--border-focus);
 }
 
+/* Popover surface. Position is set inline by useAnchorStyle; only
+   the look lives here. */
+.popover {
+  background-color: var(--color-surface-1);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-popover);
+  color: var(--color-text);
+  min-width: 240px;
+  padding: var(--space-1);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
